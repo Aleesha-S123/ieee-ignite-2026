@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEEE LBSITW | Ignite 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">IEEE <span>LBSITW</span></a>
+            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About IEEE</a>
+                <a href="#events" class="nav-link">Events</a>
+                <a href="#schedule" class="nav-link">Schedule</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+    <div class="slideshow-container" id="slideshow"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <div class="badge-container">
+            <span class="branch-badge">● IEEE STUDENT BRANCH • 2026</span>
+        </div>
+        
+        <h1 class="hero-title">IGNITE</h1>
+        <p class="tagline">TECH • INNOVATE • INSPIRE</p>
+        
+        <p class="hero-desc">
+            The premier technical festival by IEEE — a convergence of brilliant minds, cutting-edge workshops, and career-defining experiences.
+        </p>
+        
+        <div class="event-meta-info">
+            <span><i class="fa-solid fa-calendar-days"></i> October 14-16, 2026</span>
+            <span><i class="fa-solid fa-location-dot"></i> Main Auditorium, LBSITW Campus</span>
+        </div>
+
+        <div class="countdown-container">
+            <div class="time-box"><span id="days">00</span><p>DAYS</p></div>
+            <div class="time-box"><span id="hours">00</span><p>HOURS</p></div>
+            <div class="time-box"><span id="minutes">00</span><p>MINS</p></div>
+            <div class="time-box"><span id="seconds">00</span><p>SECS</p></div>
+        </div>
+
+        <div class="hero-actions">
+            <button class="btn-primary-glow" onclick="openRegistrationModal(0, 'Ignite Flagship Pass')">REGISTER NOW</button>
+            <a href="#events" class="btn-secondary-outline">EXPLORE EVENTS</a>
+        </div>
+    </div>
+    
+    <div class="scroll-down">
+        <span>SCROLL</span>
+        <i class="fa-solid fa-arrow-down-long"></i>
+    </div>
+</section>
+
+    <section id="about" class="about-section">
+    <div class="container">
+        <div class="section-subtitle">01 / ABOUT</div>
+        <h2 class="section-main-title">ABOUT IEEE IGNITE</h2>
+        
+        <div class="about-slider-wrapper">
+    <div class="about-slider" id="about-dynamic-slider">
+        </div>
+
+    <div class="slider-controls">
+        <button class="slider-arrow-btn" id="prev-slide" aria-label="Previous Slide">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="slider-dots" id="slider-pagination-dots"></div>
+        <button class="slider-arrow-btn" id="next-slide" aria-label="Next Slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+        <div class="stats-counter-banner">
+            <div class="stat-item">
+                <div class="stat-number">9+</div>
+                <div class="stat-label">Events</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Participants</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Days</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Speakers</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Legacy Section -->
+<section id="legacy" class="legacy-section">
+    <div class="container">
+        <div class="section-subtitle">02.5 / LEGACY</div>
+        <h2 class="section-main-title">IGNITE THROUGH THE YEARS</h2>
+        <p class="legacy-desc-text">A look back at the energy, ideas, and achievements that defined previous editions of IEEE Ignite.</p>
+
+        <!-- Master View Switcher Tabs (Gallery vs Hall of Fame) -->
+        <div class="legacy-master-tabs">
+            <button class="master-tab-btn active" id="btn-show-gallery">
+                <i class="fa-solid fa-images"></i> GALLERY
+            </button>
+            <button class="master-tab-btn" id="btn-show-hof">
+                <i class="fa-solid fa-trophy"></i> HALL OF FAME
+            </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-SECTION A: GALLERY VIEW                -->
+        <!-- ========================================== -->
+        <div id="legacy-gallery-view" class="legacy-view-content active">
+            <!-- Category Filter Sub-Pills -->
+            <div class="gallery-filter-pills">
+                <button class="gal-pill active" data-gal-filter="all">All</button>
+                <button class="gal-pill" data-gal-filter="ceremony">Ceremony</button>
+                <button class="gal-pill" data-gal-filter="technical">Technical</button>
+                <button class="gal-pill" data-gal-filter="workshop">Workshop</button>
+                <button class="gal-pill" data-gal-filter="professional">Professional</button>
+                <button class="gal-pill" data-gal-filter="interactive">Interactive</button>
+            </div>
+            
+            <!-- Gallery Grid Layout (image_dfe328.png Masonry-style) -->
+            <div class="gallery-grid" id="gallery-grid-target">
+                <!-- Dynamically populated via app.js -->
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-SECTION B: HALL OF FAME VIEW          -->
+        <!-- ========================================== -->
+        <div id="legacy-hof-view" class="legacy-view-content">
+            <!-- Year Selection Sub-Pills (image_dfe301.png) -->
+            <div class="hof-year-pills">
+                <button class="year-pill active" data-year="2024">IGNITE 2024</button>
+                <button class="year-pill" data-year="2023">IGNITE 2023</button>
+                <button class="year-pill" data-year="2022">IGNITE 2022</button>
+            </div>
+
+            <!-- Main Edition Focus Banner -->
+            <div class="hof-edition-banner" id="hof-edition-banner-target">
+                <!-- Dynamically populated via app.js -->
+            </div>
+
+            <!-- Winners Cards Grid -->
+            <div class="hof-winners-grid" id="hof-winners-grid-target">
+                <!-- Dynamically populated via app.js -->
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    <section id="events" class="events-section">
+        <div class="container">
+            <h2 class="section-title">Featured <span>Events</span></h2>
+            
+            <div class="controls-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search events by name...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="technical">Technical</button>
+                    <button class="filter-btn" data-filter="professional">Professional</button>
+                    <button class="filter-btn" data-filter="interactive">Interactive</button>
+                </div>
+            </div>
+
+            <div class="events-grid" id="events-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="schedule-section">
+        <div class="container">
+            <h2 class="section-title">Event <span>Schedule</span></h2>
+            <div class="table-wrapper">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Day 1 (Oct 14)</th>
+                            <th>Day 2 (Oct 15)</th>
+                            <th>Day 3 (Oct 16)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-col">09:30 AM - 11:00 AM</td>
+                            <td><strong class="sched-tech">Opening Ceremony</strong><br>Main Auditorium</td>
+                            <td><strong class="sched-tech">Web Dev Workshop</strong><br>Lab 3</td>
+                            <td><strong class="sched-inter">Tech Quiz Prelims</strong><br>Seminar Hall</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">11:15 AM - 01:00 PM</td>
+                            <td><strong class="sched-prof">Career Guidance Talk</strong><br>Seminar Hall</td>
+                            <td><strong class="sched-tech">AI & ML Session</strong><br>MTech Block</td>
+                            <td><strong class="sched-inter">Innovation Pitch</strong><br>Conference Room</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">01:00 PM - 02:00 PM</td>
+                            <td colspan="3" class="lunch-break"><i class="fa-solid fa-utensils"></i> Lunch Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">02:00 PM - 04:30 PM</td>
+                            <td><strong class="sched-prof">Resume Building</strong><br>Lab 1</td>
+                            <td><strong class="sched-tech">Coding Challenge</strong><br>Central Computing Facility</td>
+                            <td><strong class="sched-inter">Closing & Awards</strong><br>Main Auditorium</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">Who all can participate in Ignite 2026? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Ignite 2026 is open to all undergraduate and engineering students across various streams. Both IEEE and non-IEEE members are welcome to register!</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Will I get a certificate for participating? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Yes, all registered participants will receive an official digital participation certificate from IEEE LBSITW upon tracking event attendance signatures.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Can I register for multiple events? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Absolutely! You can register for multiple sessions as long as their timings do not overlap on the schedule layout timetable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Register for <span id="modal-event-name">Event</span></h3>
+            <form id="registration-form">
+                <input type="hidden" id="form-event-id">
+                <input type="hidden" id="form-event-name">
+                
+                <div class="form-group">
+                    <label for="student-name">Full Name</label>
+                    <input type="text" id="student-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address</label>
+                    <input type="email" id="student-email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label for="student-dept">Department</label>
+                    <select id="student-dept" required>
+                        <option value="">Select Department</option>
+                        <option value="CSE">Computer Science & Engineering</option>
+                        <option value="ECE">Electronics & Communication</option>
+                        <option value="IT">Information Technology</option>
+                        <option value="EEE">Electrical & Electronics</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-year">Academic Year</label>
+                    <select id="student-year" required>
+                        <option value="">Select Year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Confirm & Register</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 IEEE LBSITW SB. Crafted for Ignite 2026.</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
